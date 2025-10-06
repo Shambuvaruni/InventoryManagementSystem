@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ 'Edit Location' if location else 'Add Location' }}</h2>
+  <form method="post" class="form">
+    <label>Location ID (optional)
+      <input name="location_id" value="{{ location.location_id if location else '' }}">
+    </label>
+    <label>Name *
+      <input name="name" required value="{{ location.name if location else '' }}">
+    </label>
+    <label>Address
+      <textarea name="address">{{ location.address if location else '' }}</textarea>
+    </label>
+    <div class="form-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn ghost" href="{{ url_for('location_list') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add/Edit Product</title>
+</head>
+<body>
+    <h1>{{ 'Edit' if product else 'Add' }} Product</h1>
+    <form method="POST">
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ product.name if product else '' }}" required><br>
+        <label>Description:</label>
+        <textarea name="description">{{ product.description if product else '' }}</textarea><br>
+        <button type="submit">Save</button>
+    </form>
+    <a href="{{ url_for('product_list') }}">Back to list</a>
+</body>
+</html>

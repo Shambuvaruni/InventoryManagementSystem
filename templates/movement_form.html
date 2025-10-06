@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ 'Edit Movement' if movement else 'Add Movement' }}</h2>
+  <form method="post" class="form">
+    <label>Movement ID (optional)
+      <input name="movement_id" value="{{ movement.movement_id if movement else '' }}">
+    </label>
+    <label>Timestamp (ISO) *
+      <input name="timestamp" value="{{ movement.timestamp if movement else '' }}">
+    </label>
+    <label>Product *
+      <select name="product_id" required>
+        <option value="">-- choose product --</option>
+        {% for p in products %}
+          <option value="{{ p.product_id }}" {% if movement and movement.product_id==p.product_id %}selected{% endif %}>{{ p.name }} ({{ p.product_id }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>From Location (blank = sourced externally)
+      <select name="from_location">
+        <option value="">-- none --</option>
+        {% for l in locations %}
+          <option value="{{ l.location_id }}" {% if movement and movement.from_location==l.location_id %}selected{% endif %}>{{ l.name }} ({{ l.location_id }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>To Location (blank = shipped out)
+      <select name="to_location">
+        <option value="">-- none --</option>
+        {% for l in locations %}
+          <option value="{{ l.location_id }}" {% if movement and movement.to_location==l.location_id %}selected{% endif %}>{{ l.name }} ({{ l.location_id }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Qty *
+      <input name="qty" type="number" min="1" value="{{ movement.qty if movement else 1 }}">
+    </label>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn ghost" href="{{ url_for('movement_list') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

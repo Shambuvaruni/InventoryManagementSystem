@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Location: {{ location.name }}</h2>
+  <p><strong>ID:</strong> {{ location.location_id }}</p>
+  <p><strong>Address:</strong> {{ location.address }}</p>
+
+  <h3>Movements involving this location</h3>
+  <table class="simple-table">
+    <thead><tr><th>Time</th><th>Product</th><th>From</th><th>To</th><th>Qty</th></tr></thead>
+    <tbody>
+      {% for m in movements %}
+        <tr>
+          <td>{{ m.timestamp }}</td>
+          <td>{{ m.product_id }}</td>
+          <td>{{ m.from_location or '-' }}</td>
+          <td>{{ m.to_location or '-' }}</td>
+          <td>{{ m.qty }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No movements</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

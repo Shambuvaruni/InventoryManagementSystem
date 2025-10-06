@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="toolbar">
+    <h2>Movements</h2>
+    <a class="btn" href="{{ url_for('movement_add') }}">Add Movement</a>
+  </div>
+  <table class="simple-table">
+    <thead><tr><th>Time</th><th>Product</th><th>From</th><th>To</th><th>Qty</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for m in movements %}
+        <tr>
+          <td>{{ m.timestamp }}</td>
+          <td>{{ m.product_name }} ({{ m.product_id }})</td>
+          <td>{{ m.from_name or (m.from_location or '-') }}</td>
+          <td>{{ m.to_name or (m.to_location or '-') }}</td>
+          <td>{{ m.qty }}</td>
+          <td>
+            <a href="{{ url_for('movement_edit', movement_id=m.movement_id) }}">Edit</a> |
+            <form style="display:inline" method="post" action="{{ url_for('movement_delete', movement_id=m.movement_id) }}" onsubmit="return confirm('Delete movement?');">
+              <button class="linklike" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">No movements</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Balance Report</h2>
+  <p>Shows non-zero balances of each product at each warehouse.</p>
+  <table class="simple-table">
+    <thead><tr><th>Product</th><th>Warehouse</th><th>Qty</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.product_name }} ({{ r.product_id }})</td>
+          <td>{{ r.location_name }} ({{ r.location_id }})</td>
+          <td>{{ r.qty }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3">No balances</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
